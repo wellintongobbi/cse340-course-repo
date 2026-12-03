@@ -1,0 +1,42 @@
+<%- include('partials/header') %>
+    <main>
+        <h1>
+            <%= title %>
+        </h1>
+
+        <% if (users && users.length> 0) { %>
+            <div class="table-container">
+                <table class="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% users.forEach((u)=> { %>
+                            <tr>
+                                <td><strong>
+                                        <%= u.name %>
+                                    </strong></td>
+                                <td>
+                                    <%= u.email %>
+                                </td>
+                                <td>
+                                    <span class="role-badge role-<%= u.role_name %>">
+                                        <%= u.role_name %>
+                                    </span>
+                                </td>
+                            </tr>
+                            <% }) %>
+                    </tbody>
+                </table>
+            </div>
+            <% } else { %>
+                <p>No users found.</p>
+                <% } %>
+
+                    <a href="/dashboard" class="back-link">&larr; Back to Dashboard</a>
+    </main>
+    <%- include('partials/footer') %>
