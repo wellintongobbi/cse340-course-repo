@@ -39,7 +39,9 @@ import {
     processNewProjectForm,
     projectValidation,
     showEditProjectForm,
-    processEditProjectForm
+    processEditProjectForm,
+    processVolunteerSignup,
+    processVolunteerRemoval
 } from './controllers/projects.js';
 
 const router = express.Router();
@@ -61,6 +63,8 @@ router.get('/new-project', requireRole('admin'), showNewProjectForm);
 router.post('/new-project', requireRole('admin'), projectValidation, processNewProjectForm);
 router.get('/edit-project/:id', requireRole('admin'), showEditProjectForm);
 router.post('/edit-project/:id', requireRole('admin'), projectValidation, processEditProjectForm);
+router.get('/project/:id/volunteer', requireLogin, processVolunteerSignup);
+router.get('/project/:id/unvolunteer', requireLogin, processVolunteerRemoval);
 
 // Category routes
 router.get('/categories', showCategoriesPage);
